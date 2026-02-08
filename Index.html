@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Reine ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0;}
+    body {
+      font-family:'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:#333;
+    }
+    section {
+      display:none;
+      background:white;
+      padding:40px;
+      max-width:600px;
+      width:90%;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 20px 50px rgba(0,0,0,0.2);
+      animation:fadeIn 0.5s ease;
+    }
+    section.active { display:block; }
+    h1,h2 { color:#ff4d6d; margin-bottom:20px;}
+    p { margin:10px 0; font-size:18px;}
+    img { max-width:100%; border-radius:15px; margin:20px 0; display:block; }
+    /* Image centrée et flottante */
+    .no-shadow {
+      display: block;
+      margin: 0 auto;
+      border-radius:15px;
+      box-shadow:none;
+      background:transparent;
+      animation: float 3s ease-in-out infinite;
+    }
+    video { max-width:100%; border-radius:15px; margin:20px 0;}
+    button { padding:12px 25px; font-size:16px; border:none; border-radius:30px; margin:10px; cursor:pointer; background:#ff4d6d; color:white; transition: transform 0.2s, background 0.2s;}
+    button:hover { transform:scale(1.1); background:#e63956;}
+    input { padding:10px; width:80%; border-radius:10px; border:1px solid #ccc; margin-top:10px; font-size:16px;}
+    .choices { margin-top:20px;}
+    .answers { margin-top:15px; font-weight:bold; color:#ff4d6d; }
+    @keyframes fadeIn { from {opacity:0; transform:scale(0.95);} to {opacity:1; transform:scale(1);} }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECTION 1 : Intro -->
+  <section id="intro" class="active">
+    <h1>Bienvenue ❤️</h1>
+    <img src="image1.jpg" alt="Bienvenue" class="no-shadow">
+    <p>J'ai préparé quelque chose rien que pour toi...</p>
+    <button class="next">Commencer</button>
+  </section>
+
+  <!-- SECTION 2 : Quiz fun -->
+  <section id="quiz">
+    <h2>Petit quiz pour toi 😘</h2>
+    <div class="question">
+      <p>Quelle est la capitale du Danemark ?</p>
+      <input type="text" placeholder="Ta réponse">
+    </div>
+    <div class="question">
+      <p>Qui parle le mieux espagnol de nous deux ?</p>
+      <input type="text" placeholder="Ta réponse">
+    </div>
+    <div class="question">
+      <p>Quel est mon plat préféré ?</p>
+      <input type="text" placeholder="Ta réponse">
+    </div>
+    <div class="answers" style="display:none;">
+      <p>Capitale du Danemark : Copenhague</p>
+      <p>Qui parle le mieux espagnol : Moi</p>
+      <p>Mon plat préféré : F O U T O   S A U C E   G R A I N E</p>
+    </div>
+    <button class="next">Continuer</button>
+  </section>
+
+  <!-- SECTION 3 : Déclaration -->
+  <section id="message">
+    <h2>Déclaration ❤️</h2>
+    <p>Vraiment mon amour, je t'aime et je t'aimerai toujours, jusqu'à la fin des temps.</p>
+    <p>Même les marguerites ne sont pas aussi belles que toi 🌼</p>
+    <button class="next">Continuer</button>
+  </section>
+
+  <!-- SECTION 4 : Valentine avec vidéo -->
+  <section id="valentine">
+    <h2>Veux-tu être ma Valentine ?</h2>
+    <div class="choices">
+      <button id="yesBtn">Oui ❤️</button>
+      <button id="noBtn">Non 🙃</button>
+    </div>
+    <video id="valentineVideo" src="video1.mp4" controls autoplay loop></video>
+  </section>
+
+  <!-- SECTION 5 : Final -->
+  <section id="final">
+    <h1>OFFICIELLEMENT 💘</h1>
+    <p>Rendez-vous à 18h30 samedi prochain.</p>
+    <video src="video2.mp4" controls width="100%" style="border-radius:15px; margin-top:15px;"></video>
+  </section>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    let current = 0;
+
+    sections[current].classList.add("active");
+
+    // Fonction pour mettre toutes les vidéos en pause
+    function pauseAllVideos() {
+      document.querySelectorAll("video").forEach(video => video.pause());
+    }
+
+    // Gestion boutons "Continuer"
+    document.querySelectorAll(".next").forEach(btn => {
+      btn.addEventListener("click", () => {
+
+        if(sections[current].id === "quiz") {
+          const answersDiv = sections[current].querySelector(".answers");
+          answersDiv.style.display = "block"; // afficher les réponses
+
+          // Attendre 6 secondes avant de passer à la section suivante
+          setTimeout(() => {
+            pauseAllVideos(); // mettre toutes les vidéos en pause
+            sections[current].classList.remove("active");
+            current++;
+            sections[current].classList.add("active");
+
+            if(sections[current].id === "valentine") {
+              const valentineVideo = document.getElementById("valentineVideo");
+              valentineVideo.muted = false;
+              valentineVideo.play().catch(e => console.log("Autoplay bloqué"));
+            }
+          }, 6000); // 6 secondes
+
+          return; // sortir pour attendre 6 secondes
+        }
+
+        // Pour les autres sections : avancer normalement
+        pauseAllVideos();
+        sections[current].classList.remove("active");
+        current++;
+        sections[current].classList.add("active");
+
+        if(sections[current].id === "valentine") {
+          const valentineVideo = document.getElementById("valentineVideo");
+          valentineVideo.muted = false;
+          valentineVideo.play().catch(e => console.log("Autoplay bloqué"));
+        }
+      });
+    });
+
+    // Bouton Oui
+    const yesBtn = document.getElementById("yesBtn");
+    yesBtn.addEventListener("click", () => {
+      pauseAllVideos();
+      sections[current].classList.remove("active");
+      current = 4; // section finale
+      sections[current].classList.add("active");
+    });
+
+    // Bouton Non qui s'enfuit
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const rect = noBtn.parentElement.getBoundingClientRect();
+      const maxX = rect.width - noBtn.offsetWidth;
+      const maxY = rect.height - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX - maxX/2;
+      const y = Math.random() * maxY - maxY/2;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+
+</body>
+</html>
